@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://aquiamerica-demo.vercel.app/</loc>
+  </url>
+  <url>
+    <loc>https://aquiamerica-demo.vercel.app/servicios/</loc>
+  </url>
+  <url>
+    <loc>https://aquiamerica-demo.vercel.app/inmuebles/</loc>
+  </url>
+  <url>
+    <loc>https://aquiamerica-demo.vercel.app/negocios/</loc>
+  </url>
+  <url>
+    <loc>https://aquiamerica-demo.vercel.app/viajes/</loc>
+  </url>
+  <url>
+    <loc>https://aquiamerica-demo.vercel.app/contacto/</loc>
+  </url>
+  <url>
+    <loc>https://aquiamerica-demo.vercel.app/aviso-legal/</loc>
+  </url>
+  <url>
+    <loc>https://aquiamerica-demo.vercel.app/privacidad/</loc>
+  </url>
+  <url>
+    <loc>https://aquiamerica-demo.vercel.app/cookies/</loc>
+  </url>
+</urlset>

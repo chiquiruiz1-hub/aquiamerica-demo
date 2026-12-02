@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240" role="img" aria-labelledby="title-neg">
+  <title id="title-neg">Ilustración de asesoría de negocios e inversión</title>
+  <rect width="400" height="240" rx="16" fill="#F2EDE4"/>
+  <rect x="64" y="54" width="272" height="144" rx="10" fill="#FFFFFF" stroke="#164A41" stroke-width="2.5"/>
+  <path d="M96 168 H304" stroke="#C9BFA9" stroke-width="2" stroke-linecap="round"/>
+  <rect x="108" y="132" width="32" height="36" rx="3" fill="#E8C7A1"/>
+  <rect x="160" y="110" width="32" height="58" rx="3" fill="#9A3D1F"/>
+  <rect x="212" y="92" width="32" height="76" rx="3" fill="#164A41"/>
+  <rect x="264" y="76" width="32" height="92" rx="3" fill="#164A41" fill-opacity="0.82"/>
+  <path d="M116 114 L176 92 L228 78 L280 62" fill="none" stroke="#9A3D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="280" cy="62" r="5" fill="#9A3D1F"/>
+</svg>
