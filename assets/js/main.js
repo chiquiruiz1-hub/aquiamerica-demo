@@ -419,7 +419,7 @@
   function bootGlobe3D() {
     if (globeLoaded || !globeHost || !globeWrap || !webglSupported) return;
     globeLoaded = true;
-    import('/assets/js/globe-3d.js')
+    import('/assets/js/globe-3d.js?v=3')
       .then(function (mod) {
         globeApi = mod.mountAtlanticGlobe(globeHost, { lite: liteMode });
         globeApi.setDestination(activeCountryIndex);
@@ -435,11 +435,15 @@
     // Only mount sticky 3D object showcase when desktop sticky pane is visible
     if (window.innerWidth < 960) return;
     stopsLoaded = true;
-    import('/assets/js/stops-3d.js')
+    import('/assets/js/stops-3d.js?v=3')
       .then(function (mod) {
-        stopsApi = mod.mountStopsShowcase(stopsHost);
+        stopsApi = mod.mountStopsShowcase(stopsHost, {
+          lite: liteMode,
+          onReady: function () {
+            stopsFrame.classList.add('is-webgl-ready');
+          }
+        });
         stopsApi.setStop(activeStopIndex);
-        stopsFrame.classList.add('is-webgl-ready');
       })
       .catch(function () {
         /* SVG fallback remains visible cleanly */

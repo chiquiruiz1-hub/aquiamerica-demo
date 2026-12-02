@@ -1,0 +1,35 @@
+LICENCIAS Y ORIGEN DE LOS MODELOS 3D — Aquí América (assets/models/)
+====================================================================
+
+Todos los modelos de esta carpeta son de dominio público / licencia CC0 1.0 Universal (sin atribución obligatoria ni restricciones comerciales) y han sido optimizados con glTF-Transform (compresión meshopt y texturas WebP <= 512 px, sin animaciones sobrantes).
+
+1. maleta.glb (Parada I — Elegir país)
+   - Modelo original: "Vintage Suitcase" (vintage_suitcase)
+   - Origen: Poly Haven (https://polyhaven.com/a/vintage_suitcase)
+   - Licencia: CC0 1.0 Universal (Public Domain Dedication)
+   - Optimización: glTF-Transform (meshopt + texturas PBR WebP 512 px)
+
+2. casa.glb (Parada II — Vivienda)
+   - Origen: Modelado propio a medida en Blender 5.3.0 mediante script Python (villa con tejas árabes individuales, porche con columnas, contraventanas turquesa, ventanas con marco e iluminación interior, chimenea y escalones de piedra).
+   - Licencia: CC0 1.0 Universal (obra original para este proyecto, sin activos de terceros).
+   - Optimización: glTF-Transform (meshopt, dedup, weld, flatten, join).
+
+3. maletin.glb (Parada III — Negocio e inversión)
+   - Origen: Modelado propio a medida en Blender 5.3.0 mediante script Python (maletín ejecutivo de piel biselado con solapa, pespuntes, correas, cierres de combinación en latón, remaches, esquineras y asa con anillas D).
+   - Licencia: CC0 1.0 Universal (obra original para este proyecto, sin activos de terceros).
+   - Optimización: glTF-Transform (meshopt, dedup, weld, flatten, join).
+
+4. llave.glb (Parada IV — Trámites, gestión y financiación)
+   - Origen: Modelado propio a medida en Blender 5.3.0 mediante script Python (llave maestra en latón cepillado con cabeza filigranada, medallón de esmalte turquesa, cuello torneado, paletón con dientes fresados, anilla metálica doble y llavero de piel).
+   - Licencia: CC0 1.0 Universal (obra original para este proyecto, sin activos de terceros).
+   - Optimización: glTF-Transform (meshopt, dedup, weld, flatten, join).
+
+5. avion.glb (Parada V — Viaje a medida)
+   - Origen: Modelado propio a medida en Blender 5.3.0 mediante script Python (avión comercial transatlántico con fuselaje aerodinámico, parabrisas de cabina, ventanillas, alas perfiladas con winglets dorados y motores turbofán con admisión cromada).
+   - Licencia: CC0 1.0 Universal (obra original para este proyecto, sin activos de terceros).
+   - Optimización: glTF-Transform (meshopt, dedup, weld, flatten, join).
+
+6. sol.glb (Parada VI — Llegada)
+   - Origen: Modelado propio a medida en Blender 5.3.0 mediante script Python (sol escultórico de oro bruñido con disco en relieve, 16 rayos biselados alternos y anillo orbital turquesa y dorado).
+   - Licencia: CC0 1.0 Universal (obra original para este proyecto, sin activos de terceros).
+   - Optimización: glTF-Transform (meshopt, dedup, weld, flatten, join).

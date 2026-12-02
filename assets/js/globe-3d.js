@@ -1,17 +1,19 @@
 /**
  * Aquí América — Globo 3D Procedural (Three.js local)
- * Puntos de tierra generados por código (polígonos continentales + esfera de Fibonacci),
- * atmósfera Fresnel turquesa-dorada, arco de luz animado desde España (Madrid)
- * hacia los 10 destinos de Latinoamérica y cámara que vuela de país en país.
- * Pausa estricta de requestAnimationFrame cuando no es visible.
+ * - Puntos de tierra densos generados por código con gradiente dorado→turquesa y shader circular suave
+ * - Doble halo atmosférico Fresnel (borde frontal luminoso + aura exterior suave sin cortes)
+ * - Arco de luz dorado→turquesa con estela luminosa de 16 partículas desde España a 10 países de LATAM
+ * - Pausa estricta de requestAnimationFrame cuando no es visible
  */
 import {
+  ACESFilmicToneMapping,
   AdditiveBlending,
   BackSide,
   BufferGeometry,
   Clock,
   Color,
   Float32BufferAttribute,
+  FrontSide,
   Group,
   Line,
   LineBasicMaterial,
@@ -20,9 +22,7 @@ import {
   MeshBasicMaterial,
   PerspectiveCamera,
   Points,
-  PointsMaterial,
   QuadraticBezierCurve3,
-  Quaternion,
   RingGeometry,
   SRGBColorSpace,
   Scene,
@@ -48,10 +48,6 @@ export const DESTINATIONS = [
   { id: 'uruguay', name: 'Uruguay', lat: -34.90, lon: -56.16 }
 ];
 
-/**
- * Simplified geographic continent polygons [lon, lat] for procedural land dot generation
- * (Zero external textures — crisp recognizable Americas, Europe/Spain, Africa, Eurasia, Oceania).
- */
 const LAND_POLYGONS = [
   // Iberian Peninsula & Western/Central Europe
   [[-9.5,37],[-9,43],[-1.5,43.5],[3,42.5],[6,43.5],[9,44],[14,45.5],[18,40],[24,38],[28,41],[30,47],[24,54],[18,55],[10,56],[8,54],[4,52],[-4,48],[-2,43.5],[-6,36.5]],
@@ -74,7 +70,7 @@ const LAND_POLYGONS = [
   // Caribbean (Cuba, Hispaniola, Puerto Rico)
   [[-85,22],[-79,23],[-74,20.2],[-77,19.8],[-82,21.5]],
   [[-74.5,19.8],[-68.3,18.7],[-68.5,17.8],[-72,18],[-74.2,18.5]],
-  // South America (detailed coastline for LATAM focus)
+  // South America
   [[-78,9],[-75.5,11],[-71.5,12],[-67,10.6],[-61.5,10],[-52,5],[-49,0],[-41,-2.8],[-35,-6],[-34.8,-9],[-39,-15],[-41,-22.8],[-48.5,-26],[-53.5,-34],[-58,-38.5],[-65,-43],[-68,-52],[-67,-55],[-73.5,-54],[-75.5,-46],[-73,-37],[-71.5,-30],[-70.5,-18.5],[-77.5,-12],[-81.3,-4.8],[-80,-1],[-78,2],[-78,7]],
   // Australia
   [[114,-22],[130,-12],[142,-11],[153,-26],[150,-37],[138,-35],[128,-32],[115,-34],[113,-26]]
@@ -110,35 +106,34 @@ function latLonToVector3(lat, lon, radius) {
   return new Vector3(x, y, z);
 }
 
-/**
- * Computes target globe Euler rotation so a given (lat, lon) faces the camera nicely.
- */
 function targetAnglesFor(lat, lon) {
-  // Position on globe faces +Z when rotated by ry = -(lon + 90 deg) in our coordinate frame
   const ry = MathUtils.degToRad(-lon - 90);
-  const rx = MathUtils.degToRad(MathUtils.clamp(lat * 0.58, -28, 28));
+  const rx = MathUtils.degToRad(MathUtils.clamp(lat * 0.56, -28, 28));
   return { rx, ry };
 }
 
 export function mountAtlanticGlobe(container, options = {}) {
   const isLite = Boolean(options.lite);
-  const RADIUS = 2.05;
+  const RADIUS = 2.04;
 
   const scene = new Scene();
   const width = container.clientWidth || 480;
   const height = container.clientHeight || 480;
 
   const camera = new PerspectiveCamera(38, width / height, 0.1, 100);
-  camera.position.set(0, 0.12, 6.65);
+  camera.position.set(0, 0.12, 7.35);
 
   const renderer = new WebGLRenderer({
     antialias: !isLite,
     alpha: true,
     powerPreference: isLite ? 'low-power' : 'high-performance'
   });
-  renderer.setPixelRatio(isLite ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
+  const dpr = isLite ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr);
   renderer.setSize(width, height, false);
   renderer.outputColorSpace = SRGBColorSpace;
+  renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
   renderer.setClearColor(0x000000, 0);
 
   const canvas = renderer.domElement;
@@ -149,45 +144,77 @@ export function mountAtlanticGlobe(container, options = {}) {
   const globeRoot = new Group();
   scene.add(globeRoot);
 
-  // 1. Deep nocturnal ocean core sphere
-  const oceanGeo = new SphereGeometry(RADIUS * 0.992, isLite ? 32 : 56, isLite ? 24 : 44);
-  const oceanMat = new MeshBasicMaterial({
-    color: new Color('#071A1F'),
-    transparent: true,
-    opacity: 0.96
+  // 1. Deep nocturnal ocean sphere with built-in Fresnel atmospheric limb shading
+  const oceanGeo = new SphereGeometry(RADIUS * 0.992, isLite ? 36 : 64, isLite ? 28 : 48);
+  const oceanMat = new ShaderMaterial({
+    uniforms: {
+      uDeep: { value: new Color('#051216') },
+      uMid: { value: new Color('#0B272D') },
+      uRimTeal: { value: new Color('#36CEBE') },
+      uRimGold: { value: new Color('#E8B85C') }
+    },
+    vertexShader: `
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      varying vec3 vLocalPos;
+      void main() {
+        vLocalPos = position;
+        vNormal = normalize(normalMatrix * normal);
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        vViewDir = normalize(-mvPos.xyz);
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uDeep;
+      uniform vec3 uMid;
+      uniform vec3 uRimTeal;
+      uniform vec3 uRimGold;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      varying vec3 vLocalPos;
+      void main() {
+        float ndotv = max(dot(vNormal, vViewDir), 0.0);
+        vec3 base = mix(uDeep, uMid, pow(ndotv, 0.75) * 0.85);
+        float fresnel = pow(1.0 - ndotv, 3.4);
+        vec3 rimCol = mix(uRimTeal, uRimGold, smoothstep(-0.35, 0.75, vNormal.y + vNormal.x * 0.45));
+        vec3 col = base + rimCol * fresnel * 0.72;
+        gl_FragColor = vec4(col, 0.98);
+      }
+    `,
+    side: FrontSide,
+    transparent: true
   });
-  const oceanMesh = new Mesh(oceanGeo, oceanMat);
-  globeRoot.add(oceanMesh);
+  globeRoot.add(new Mesh(oceanGeo, oceanMat));
 
-  // 2. Subtle atmospheric Fresnel rim glow (desktop)
+  // 2. Outer soft Gaussian Fresnel atmosphere halo (zero hard crescent edges)
   if (!isLite) {
-    const atmoGeo = new SphereGeometry(RADIUS * 1.13, 48, 36);
+    const atmoGeo = new SphereGeometry(RADIUS * 1.18, 56, 42);
     const atmoMat = new ShaderMaterial({
       uniforms: {
-        uColorInner: { value: new Color('#36C8B9') },
-        uColorOuter: { value: new Color('#E4B254') }
+        uTeal: { value: new Color('#34CEBE') },
+        uGold: { value: new Color('#E8B85A') }
       },
       vertexShader: `
         varying vec3 vNormal;
-        varying vec3 vViewPos;
+        varying vec3 vViewDir;
         void main() {
           vNormal = normalize(normalMatrix * normal);
-          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-          vViewPos = -mvPosition.xyz;
-          gl_Position = projectionMatrix * mvPosition;
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          vViewDir = normalize(-mvPos.xyz);
+          gl_Position = projectionMatrix * mvPos;
         }
       `,
       fragmentShader: `
-        uniform vec3 uColorInner;
-        uniform vec3 uColorOuter;
+        uniform vec3 uTeal;
+        uniform vec3 uGold;
         varying vec3 vNormal;
-        varying vec3 vViewPos;
+        varying vec3 vViewDir;
         void main() {
-          vec3 viewDir = normalize(vViewPos);
-          float rim = clamp(0.62 + dot(vNormal, viewDir), 0.0, 1.0);
-          float glow = pow(rim, 3.2);
-          vec3 col = mix(uColorInner, uColorOuter, clamp(vNormal.y * 0.45 + 0.5, 0.0, 1.0));
-          gl_FragColor = vec4(col, glow * 0.48);
+          float rim = clamp(dot(-vNormal, vViewDir), 0.0, 1.0);
+          float aura = pow(1.0 - rim, 2.8) * smoothstep(0.0, 0.48, rim);
+          vec3 col = mix(uTeal, uGold, smoothstep(-0.4, 0.65, vNormal.y + vNormal.x * 0.35));
+          gl_FragColor = vec4(col, aura * 0.82);
         }
       `,
       side: BackSide,
@@ -198,19 +225,18 @@ export function mountAtlanticGlobe(container, options = {}) {
     globeRoot.add(new Mesh(atmoGeo, atmoMat));
   }
 
-  // 3. Faint latitude/longitude cartographic rings
+  // 3. Faint latitude/longitude cartographic graticule
   const ringMat = new LineBasicMaterial({
-    color: new Color('#296663'),
+    color: new Color('#2D7470'),
     transparent: true,
-    opacity: 0.24
+    opacity: 0.2
   });
-  const latitudes = [-40, -20, 0, 20, 40];
-  latitudes.forEach((latDeg) => {
+  [-45, -20, 0, 20, 45].forEach((latDeg) => {
     const latRad = MathUtils.degToRad(latDeg);
-    const r = Math.cos(latRad) * (RADIUS * 1.001);
-    const y = Math.sin(latRad) * (RADIUS * 1.001);
+    const r = Math.cos(latRad) * (RADIUS * 1.002);
+    const y = Math.sin(latRad) * (RADIUS * 1.002);
     const pts = [];
-    const segs = isLite ? 48 : 72;
+    const segs = isLite ? 48 : 80;
     for (let i = 0; i <= segs; i++) {
       const a = (i / segs) * Math.PI * 2;
       pts.push(new Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
@@ -218,14 +244,16 @@ export function mountAtlanticGlobe(container, options = {}) {
     globeRoot.add(new Line(new BufferGeometry().setFromPoints(pts), ringMat));
   });
 
-  // 4. Procedural Fibonacci land dots (zero image textures)
-  const totalSamples = isLite ? 2200 : 6400;
+  // 4. High-density procedural Fibonacci land dots with warm gold -> turquoise gradient shader
+  const totalSamples = isLite ? 2800 : 12500;
   const positions = [];
   const colors = [];
+  const sizes = [];
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-  const cGold = new Color('#E8C071');
-  const cWarm = new Color('#C99A4E');
-  const cTeal = new Color('#3ED1C0');
+  const cSpainGold = new Color('#FCE096');
+  const cWarmGold = new Color('#E5B65E');
+  const cOchre = new Color('#B98944');
+  const cTurquoise = new Color('#44DCCB');
 
   for (let i = 0; i < totalSamples; i++) {
     const y = 1 - (i / (totalSamples - 1)) * 2;
@@ -239,62 +267,104 @@ export function mountAtlanticGlobe(container, options = {}) {
     const normLon = ((lon + 540) % 360) - 180;
 
     if (isLand(normLon, lat)) {
-      const p = latLonToVector3(lat, normLon, RADIUS * 1.008);
+      const p = latLonToVector3(lat, normLon, RADIUS * 1.007);
       positions.push(p.x, p.y, p.z);
 
-      // Highlight Latin America & Spain subtly warmer/brighter
-      const isSpainArea = lat > 35 && lat < 44 && normLon > -10 && normLon < 4;
+      const isSpainArea = lat > 35 && lat < 44.5 && normLon > -10 && normLon < 4.5;
       const isLatamArea = lat < 32 && lat > -56 && normLon < -34 && normLon > -118;
-      const col = isSpainArea ? cGold : isLatamArea ? cGold.clone().lerp(cTeal, 0.16) : cWarm;
+
+      let col;
+      let ptSize = 1.0;
+      if (isSpainArea) {
+        col = cSpainGold;
+        ptSize = 1.35;
+      } else if (isLatamArea) {
+        // Warm-gold to luminous-turquoise north-to-south & coast gradient across LATAM
+        const gradT = MathUtils.clamp((32 - lat) / 88, 0, 1);
+        col = cWarmGold.clone().lerp(cTurquoise, 0.22 + gradT * 0.56);
+        ptSize = 1.15;
+      } else {
+        col = cOchre;
+        ptSize = 0.85;
+      }
       colors.push(col.r, col.g, col.b);
+      sizes.push(ptSize);
     }
   }
 
   const landGeo = new BufferGeometry();
   landGeo.setAttribute('position', new Float32BufferAttribute(positions, 3));
-  landGeo.setAttribute('color', new Float32BufferAttribute(colors, 3));
-  const landMat = new PointsMaterial({
-    size: isLite ? 0.052 : 0.036,
-    vertexColors: true,
+  landGeo.setAttribute('aColor', new Float32BufferAttribute(colors, 3));
+  landGeo.setAttribute('aSize', new Float32BufferAttribute(sizes, 1));
+
+  const landMat = new ShaderMaterial({
+    uniforms: {
+      uBaseSize: { value: (isLite ? 4.4 : 3.4) * dpr }
+    },
+    vertexShader: `
+      attribute vec3 aColor;
+      attribute float aSize;
+      uniform float uBaseSize;
+      varying vec3 vColor;
+      varying float vFade;
+      void main() {
+        vColor = aColor;
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        vec3 n = normalize(normalMatrix * normalize(position));
+        vec3 viewDir = normalize(-mvPos.xyz);
+        vFade = smoothstep(-0.18, 0.45, dot(n, viewDir));
+        gl_PointSize = uBaseSize * aSize * (6.2 / max(-mvPos.z, 1.0));
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vColor;
+      varying float vFade;
+      void main() {
+        float dist = length(gl_PointCoord - vec2(0.5));
+        if (dist > 0.5) discard;
+        float alpha = smoothstep(0.5, 0.12, dist) * (0.28 + 0.72 * vFade);
+        gl_FragColor = vec4(vColor, alpha);
+      }
+    `,
     transparent: true,
-    opacity: 0.92,
-    sizeAttenuation: true
+    depthWrite: false
   });
   globeRoot.add(new Points(landGeo, landMat));
 
   // 5. Origin Beacon (Spain)
-  const spainPos = latLonToVector3(SPAIN.lat, SPAIN.lon, RADIUS * 1.015);
+  const spainPos = latLonToVector3(SPAIN.lat, SPAIN.lon, RADIUS * 1.016);
   const spainPin = new Mesh(
-    new SphereGeometry(0.052, 16, 16),
-    new MeshBasicMaterial({ color: new Color('#F7D98B') })
+    new SphereGeometry(0.056, 16, 16),
+    new MeshBasicMaterial({ color: new Color('#FCE094') })
   );
   spainPin.position.copy(spainPos);
   globeRoot.add(spainPin);
 
   const spainHalo = new Mesh(
-    new RingGeometry(0.075, 0.115, 28),
+    new RingGeometry(0.075, 0.12, 32),
     new MeshBasicMaterial({
-      color: new Color('#E4B254'),
+      color: new Color('#E8B654'),
       side: 2,
       transparent: true,
-      opacity: 0.8
+      opacity: 0.85
     })
   );
-  spainHalo.position.copy(spainPos.clone().multiplyScalar(1.004));
+  spainHalo.position.copy(spainPos.clone().multiplyScalar(1.005));
   spainHalo.lookAt(spainPos.clone().multiplyScalar(2));
   globeRoot.add(spainHalo);
 
-  // 6. Destination pins & subtle network arcs
+  // 6. Destination pins & subtle Atlantic network arcs
   const pinMeshes = [];
   const arcCurves = [];
   const passiveArcMat = new LineBasicMaterial({
     color: new Color('#E4B254'),
     transparent: true,
-    opacity: 0.2
+    opacity: 0.17
   });
 
   DESTINATIONS.forEach((dest) => {
-    const destPos = latLonToVector3(dest.lat, dest.lon, RADIUS * 1.015);
+    const destPos = latLonToVector3(dest.lat, dest.lon, RADIUS * 1.016);
     const pin = new Mesh(
       new SphereGeometry(0.04, 14, 14),
       new MeshBasicMaterial({ color: new Color('#42D8C7') })
@@ -303,38 +373,109 @@ export function mountAtlanticGlobe(container, options = {}) {
     globeRoot.add(pin);
     pinMeshes.push(pin);
 
-    // Geodesic midpoint lifted proportionally to distance
     const dist = spainPos.distanceTo(destPos);
     const mid = spainPos.clone().add(destPos).multiplyScalar(0.5);
-    mid.normalize().multiplyScalar(RADIUS + Math.min(1.15, dist * 0.34));
+    mid.normalize().multiplyScalar(RADIUS + Math.min(1.12, dist * 0.34));
     const curve = new QuadraticBezierCurve3(spainPos, mid, destPos);
     arcCurves.push(curve);
 
-    const lineGeo = new BufferGeometry().setFromPoints(curve.getPoints(36));
-    globeRoot.add(new Line(lineGeo, passiveArcMat));
+    globeRoot.add(new Line(new BufferGeometry().setFromPoints(curve.getPoints(40)), passiveArcMat));
   });
 
-  // 7. Active luminous arc + traveling light comet + landing pulse ring
+  // 7. Active gradient light arc + luminous 16-particle trailing comet tail (estela)
   let activeArcMesh = null;
   let activeIndex = 0;
   let arcProgress = 0;
 
-  const activeArcMat = new MeshBasicMaterial({
-    color: new Color('#F5CE7A'),
+  const activeArcMat = new ShaderMaterial({
+    uniforms: {
+      uStart: { value: new Color('#FCE090') },
+      uEnd: { value: new Color('#42E0CE') },
+      uHead: { value: 0.0 }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uStart;
+      uniform vec3 uEnd;
+      uniform float uHead;
+      varying vec2 vUv;
+      void main() {
+        vec3 baseCol = mix(uStart, uEnd, vUv.x);
+        float d = uHead - vUv.x;
+        float wrapD = d < 0.0 ? d + 1.0 : d;
+        float trailBoost = smoothstep(0.26, 0.0, wrapD);
+        vec3 col = mix(baseCol, vec3(1.0, 0.98, 0.90), trailBoost * 0.72);
+        float alpha = 0.42 + trailBoost * 0.58;
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
     transparent: true,
-    opacity: 0.96
+    blending: AdditiveBlending,
+    depthWrite: false
   });
 
-  const cometMesh = new Mesh(
-    new SphereGeometry(0.055, 14, 14),
-    new MeshBasicMaterial({ color: new Color('#FFFFFF') })
-  );
-  globeRoot.add(cometMesh);
+  // Multi-particle glowing comet tail (estela)
+  const TRAIL_COUNT = isLite ? 8 : 16;
+  const trailPositions = new Float32Array(TRAIL_COUNT * 3);
+  const trailScales = new Float32Array(TRAIL_COUNT);
+  const trailAlphas = new Float32Array(TRAIL_COUNT);
+  for (let i = 0; i < TRAIL_COUNT; i++) {
+    const frac = 1 - i / TRAIL_COUNT;
+    trailScales[i] = 0.45 + Math.pow(frac, 1.6) * 1.35;
+    trailAlphas[i] = Math.pow(frac, 2.0);
+  }
+  const trailGeo = new BufferGeometry();
+  trailGeo.setAttribute('position', new Float32BufferAttribute(trailPositions, 3));
+  trailGeo.setAttribute('aScale', new Float32BufferAttribute(trailScales, 1));
+  trailGeo.setAttribute('aAlpha', new Float32BufferAttribute(trailAlphas, 1));
+
+  const trailMat = new ShaderMaterial({
+    uniforms: {
+      uPointSize: { value: 14.0 * dpr },
+      uHeadColor: { value: new Color('#FFFFFF') },
+      uTailColor: { value: new Color('#F4C462') }
+    },
+    vertexShader: `
+      attribute float aScale;
+      attribute float aAlpha;
+      uniform float uPointSize;
+      varying float vAlpha;
+      void main() {
+        vAlpha = aAlpha;
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = uPointSize * aScale * (5.6 / max(-mvPos.z, 1.0));
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uHeadColor;
+      uniform vec3 uTailColor;
+      varying float vAlpha;
+      void main() {
+        float dist = length(gl_PointCoord - vec2(0.5));
+        if (dist > 0.5) discard;
+        float glow = pow(1.0 - dist * 2.0, 2.2);
+        vec3 col = mix(uTailColor, uHeadColor, vAlpha);
+        gl_FragColor = vec4(col, glow * vAlpha);
+      }
+    `,
+    transparent: true,
+    blending: AdditiveBlending,
+    depthWrite: false
+  });
+  const trailPoints = new Points(trailGeo, trailMat);
+  globeRoot.add(trailPoints);
 
   const landingRing = new Mesh(
-    new RingGeometry(0.06, 0.105, 32),
+    new RingGeometry(0.06, 0.11, 32),
     new MeshBasicMaterial({
-      color: new Color('#42D8C7'),
+      color: new Color('#42E0CE'),
       side: 2,
       transparent: true,
       opacity: 0.9
@@ -342,7 +483,6 @@ export function mountAtlanticGlobe(container, options = {}) {
   );
   globeRoot.add(landingRing);
 
-  // Midpoint camera target between Spain and the active destination so BOTH ends & the arc shine
   const initialFocus = targetAnglesFor(22, -48);
   let targetRx = initialFocus.rx;
   let targetRy = initialFocus.ry;
@@ -360,23 +500,21 @@ export function mountAtlanticGlobe(container, options = {}) {
     }
 
     const curve = arcCurves[safeIdx];
-    const tubeGeo = new TubeGeometry(curve, isLite ? 32 : 56, 0.018, 6, false);
+    const tubeGeo = new TubeGeometry(curve, isLite ? 36 : 64, 0.02, 8, false);
     activeArcMesh = new Mesh(tubeGeo, activeArcMat);
     globeRoot.add(activeArcMesh);
 
     const dest = DESTINATIONS[safeIdx];
-    const destPos = latLonToVector3(dest.lat, dest.lon, RADIUS * 1.018);
+    const destPos = latLonToVector3(dest.lat, dest.lon, RADIUS * 1.02);
     landingRing.position.copy(destPos);
     landingRing.lookAt(destPos.clone().multiplyScalar(2));
 
-    // Highlight active pin vs peers
     pinMeshes.forEach((pin, idx) => {
       const isAct = idx === safeIdx;
-      pin.scale.setScalar(isAct ? 1.55 : 0.9);
-      pin.material.color.set(isAct ? '#F8DC92' : '#42D8C7');
+      pin.scale.setScalar(isAct ? 1.65 : 0.92);
+      pin.material.color.set(isAct ? '#FCE092' : '#42D8C7');
     });
 
-    // Camera flies smoothly toward the destination while keeping Atlantic arc readable
     const focusLat = dest.lat * 0.72 + SPAIN.lat * 0.28;
     const focusLon = dest.lon * 0.74 + SPAIN.lon * 0.26;
     const angles = targetAnglesFor(focusLat, focusLon);
@@ -386,7 +524,7 @@ export function mountAtlanticGlobe(container, options = {}) {
 
   setDestination(0);
 
-  // 8. Animation loop with strict pause when invisible / offscreen
+  // 8. Animation loop with strict pause offscreen / tab hidden
   const clock = new Clock();
   let rafId = 0;
   let isVisible = true;
@@ -401,24 +539,27 @@ export function mountAtlanticGlobe(container, options = {}) {
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
 
-    // Gentle damped orbit towards active destination + subtle breathing sway
     const swayY = Math.sin(t * 0.45) * 0.055;
     const swayX = Math.cos(t * 0.35) * 0.025;
     globeRoot.rotation.y += (targetRy + swayY - globeRoot.rotation.y) * Math.min(1, dt * 3.8);
     globeRoot.rotation.x += (targetRx + swayX - globeRoot.rotation.x) * Math.min(1, dt * 3.8);
 
-    // Animate comet sweeping along active light arc from Spain -> LATAM
-    arcProgress = (arcProgress + dt * 0.46) % 1;
+    // Animate glowing arc highlight & trailing comet estela
+    arcProgress = (arcProgress + dt * 0.42) % 1;
+    activeArcMat.uniforms.uHead.value = arcProgress;
+
     const activeCurve = arcCurves[activeIndex];
     if (activeCurve) {
-      const pos = activeCurve.getPointAt(arcProgress);
-      cometMesh.position.copy(pos);
-      const pulse = 0.78 + Math.sin(arcProgress * Math.PI) * 0.55;
-      cometMesh.scale.setScalar(pulse);
+      const posAttr = trailGeo.attributes.position;
+      for (let i = 0; i < TRAIL_COUNT; i++) {
+        const sampleT = Math.max(0, arcProgress - i * 0.015);
+        const pt = activeCurve.getPointAt(sampleT);
+        posAttr.setXYZ(i, pt.x, pt.y, pt.z);
+      }
+      posAttr.needsUpdate = true;
     }
 
-    // Pulse landing beacon & Spain origin halo
-    const ringWave = 1 + ((t * 1.15) % 1) * 1.15;
+    const ringWave = 1 + ((t * 1.15) % 1) * 1.25;
     landingRing.scale.setScalar(ringWave);
     landingRing.material.opacity = Math.max(0, 1 - ((t * 1.15) % 1));
 
@@ -479,7 +620,6 @@ export function mountAtlanticGlobe(container, options = {}) {
   };
   document.addEventListener('visibilitychange', onVisibility);
 
-  // Render first frame right away & start loop
   renderer.render(scene, camera);
   start();
 
