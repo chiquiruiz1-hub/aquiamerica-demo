@@ -116,10 +116,10 @@
     <div class="container header-inner">
       <a class="brand" href="/" aria-current="page">
         <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false">
-          <rect width="64" height="64" rx="14" fill="#164A41"/>
-          <path d="M12 42 C24 22, 40 22, 52 42" fill="none" stroke="#E8C7A1" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="32" cy="22" r="5" fill="#D97B4A"/>
-          <path d="M16 47 H48" stroke="#FAF8F4" stroke-width="3" stroke-linecap="round"/>
+          <rect width="64" height="64" rx="14" fill="#0E534F"/>
+          <path d="M12 42 C24 20, 40 20, 52 42" fill="none" stroke="#E4B254" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="32" cy="21" r="5" fill="#42D8C7"/>
+          <path d="M16 48 H48" stroke="#FAF5EC" stroke-width="3" stroke-linecap="round"/>
         </svg>
         <span>Aquí América</span>
       </a>
@@ -141,42 +141,430 @@
   </header>
 
   <main id="contenido">
-    <section class="hero">
-      <div class="container">
-        <div class="envelope-stage" data-envelope-stage>
-          <div class="envelope-flap" aria-hidden="true"></div>
-          <div class="envelope-seal" aria-hidden="true">AA</div>
-          <button type="button" class="envelope-skip" data-skip-envelope>Saltar</button>
-
-          <div class="envelope-letter">
-            <span class="eyebrow">De España a Latinoamérica</span>
-            <h1>Te ayudamos a mudarte a Latinoamérica desde España</h1>
+    <!-- PORTADA + GLOBO 3D + RUTA ATLÁNTICA A 10 PAÍSES -->
+    <section class="atlantic-hero" aria-label="Portada y ruta de España a Latinoamérica">
+      <div class="container hero-top">
+        <div class="portada-shell">
+          <!-- Hero Headline & Direct CTAs -->
+          <div class="portada-hero-area hero-copy">
+            <span class="eyebrow eyebrow-dark">De España a Latinoamérica</span>
+            <h1>Cruza el Atlántico. Empieza tu vida en <em>Latinoamérica</em>.</h1>
             <p class="lead">
-              En <strong>Aquí América</strong> acompañamos a españoles que quieren dar el salto a Latinoamérica con tres áreas concretas: <strong>propiedades</strong> (búsqueda, compra, alquiler y traspaso), <strong>asesoría de negocios e inversión</strong> y <strong>viajes a medida</strong>, con soporte en gestión y financiación.
+              En <strong>Aquí América</strong> convertimos el sueño de mudarte o emprender al otro lado del océano en un plan real: <strong>inmuebles</strong> (compra, alquiler y traspaso), <strong>negocios e inversión</strong> y <strong>viajes a medida</strong>, con soporte en gestión y financiación.
             </p>
+
             <div class="btn-group">
-              <a class="btn btn-primary" href="/contacto/">Cuéntanos tu proyecto</a>
-              <a class="btn btn-whatsapp" href="https://wa.me/34622674014" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
-              <a class="btn btn-secondary" href="/servicios/">Ver todos los servicios</a>
+              <a class="btn btn-gold" href="tel:+34622674014" data-magnetic>Llamar: +34 622 67 40 14</a>
+              <a class="btn btn-whatsapp" href="https://wa.me/34622674014" target="_blank" rel="noopener noreferrer" data-magnetic>Escribir por WhatsApp</a>
+              <a class="btn btn-ghost-dark" href="/contacto/" data-magnetic>Cuéntanos tu proyecto</a>
             </div>
+
             <div class="hero-contact-bar">
               <span>Teléfono: <a href="tel:+34622674014">+34 622 67 40 14</a></span>
               <span>Email: <a href="mailto:info@aquiamerica.com">info@aquiamerica.com</a></span>
             </div>
+
+            <a class="hero-scroll-cue" href="#ruta-paises">
+              Explora los 10 destinos en el globo ↓
+            </a>
+          </div>
+
+          <!-- Sticky 3D Globe + Live Route HUD -->
+          <div class="portada-globe-col">
+            <div id="globe-visual-wrap" class="globe-visual-wrap" aria-hidden="true">
+              <img
+                class="globe-fallback"
+                src="/assets/img/globo-atlantico.svg"
+                alt=""
+                width="640"
+                height="640"
+                decoding="async"
+                fetchpriority="high"
+              >
+              <div id="globe-canvas-host" class="globe-canvas-host" aria-hidden="true"></div>
+              <div class="globe-badge">
+                <span class="globe-badge-dot" aria-hidden="true"></span>
+                <span id="globe-badge-text">España → México</span>
+              </div>
+            </div>
+
+            <div class="route-active-hud" aria-live="polite">
+              <div class="route-hud-meta">
+                <span id="route-hud-index">Destino 01 / 10</span>
+                <span>Salida: España</span>
+              </div>
+              <p id="route-hud-title" class="route-hud-title">México</p>
+              <p id="route-hud-cities" class="route-hud-cities">Ciudad de México · Mérida · Querétaro · Riviera Maya</p>
+              <p id="route-hud-desc" class="route-hud-desc">Puerta al mayor mercado hispanohablante, dinamismo empresarial y vida urbana o costera con vuelos directos diarios desde España.</p>
+            </div>
+          </div>
+
+          <!-- 10 Latin American Countries Scroll Narrative -->
+          <div id="ruta-paises" class="portada-countries-area">
+            <div class="route-header">
+              <div>
+                <h2>Un arco de luz hacia 10 países de Latinoamérica</h2>
+                <p>Desliza o selecciona un país para seguir la ruta desde España y consultar su ficha rápida.</p>
+              </div>
+              <span id="route-counter" class="route-counter">01 / 10 · México</span>
+            </div>
+
+            <div class="country-nav" role="group" aria-label="Seleccionar país de destino">
+              <button type="button" class="country-pill is-active" data-country-pill="0" aria-pressed="true">México</button>
+              <button type="button" class="country-pill" data-country-pill="1" aria-pressed="false">Colombia</button>
+              <button type="button" class="country-pill" data-country-pill="2" aria-pressed="false">Perú</button>
+              <button type="button" class="country-pill" data-country-pill="3" aria-pressed="false">Chile</button>
+              <button type="button" class="country-pill" data-country-pill="4" aria-pressed="false">Argentina</button>
+              <button type="button" class="country-pill" data-country-pill="5" aria-pressed="false">Rep. Dominicana</button>
+              <button type="button" class="country-pill" data-country-pill="6" aria-pressed="false">Costa Rica</button>
+              <button type="button" class="country-pill" data-country-pill="7" aria-pressed="false">Panamá</button>
+              <button type="button" class="country-pill" data-country-pill="8" aria-pressed="false">Ecuador</button>
+              <button type="button" class="country-pill" data-country-pill="9" aria-pressed="false">Uruguay</button>
+            </div>
+
+            <ol class="country-cards">
+              <li class="country-card is-active" data-country-index="0" data-country-name="México" data-country-cities="Ciudad de México · Mérida · Querétaro · Riviera Maya" data-country-summary="Puerta al mayor mercado hispanohablante, dinamismo empresarial y vida urbana o costera con vuelos directos diarios desde España.">
+                <div class="country-card-top">
+                  <span class="country-index">01 · ESPAÑA → MÉXICO</span>
+                  <span class="country-coords">19.43° N, 99.13° O</span>
+                </div>
+                <h3>México</h3>
+                <p class="country-cities">Ciudad de México · Mérida · Querétaro · Riviera Maya</p>
+                <p>Puerta al mayor mercado hispanohablante, dinamismo empresarial y vida urbana o costera con vuelos directos diarios desde España.</p>
+                <a class="country-card-link" href="/contacto/">Consultar proyecto en México →</a>
+              </li>
+
+              <li class="country-card" data-country-index="1" data-country-name="Colombia" data-country-cities="Bogotá · Medellín · Cartagena · Eje Cafetero" data-country-summary="Clima templado en los Andes, costa caribeña, gran afinidad cultural y un ecosistema activo para emprender o invertir.">
+                <div class="country-card-top">
+                  <span class="country-index">02 · ESPAÑA → COLOMBIA</span>
+                  <span class="country-coords">4.71° N, 74.07° O</span>
+                </div>
+                <h3>Colombia</h3>
+                <p class="country-cities">Bogotá · Medellín · Cartagena · Eje Cafetero</p>
+                <p>Clima templado en los Andes, costa caribeña, gran afinidad cultural y un ecosistema activo para emprender o invertir.</p>
+                <a class="country-card-link" href="/contacto/">Consultar proyecto en Colombia →</a>
+              </li>
+
+              <li class="country-card" data-country-index="2" data-country-name="Perú" data-country-cities="Lima · Cusco · Arequipa" data-country-summary="Capital gastronómica frente al Pacífico, patrimonio histórico único y oportunidades en comercio, hostelería y vivienda.">
+                <div class="country-card-top">
+                  <span class="country-index">03 · ESPAÑA → PERÚ</span>
+                  <span class="country-coords">12.05° S, 77.04° O</span>
+                </div>
+                <h3>Perú</h3>
+                <p class="country-cities">Lima · Cusco · Arequipa</p>
+                <p>Capital gastronómica frente al Pacífico, patrimonio histórico único y oportunidades en comercio, hostelería y vivienda.</p>
+                <a class="country-card-link" href="/contacto/">Consultar proyecto en Perú →</a>
+              </li>
+
+              <li class="country-card" data-country-index="3" data-country-name="Chile" data-country-cities="Santiago · Viña del Mar · Valparaíso" data-country-summary="Marco institucional consolidado, contraste entre cordillera y océano y un entorno ordenado para proyectos a largo plazo.">
+                <div class="country-card-top">
+                  <span class="country-index">04 · ESPAÑA → CHILE</span>
+                  <span class="country-coords">33.45° S, 70.67° O</span>
+                </div>
+                <h3>Chile</h3>
+                <p class="country-cities">Santiago · Viña del Mar · Valparaíso</p>
+                <p>Marco institucional consolidado, contraste entre cordillera y océano y un entorno ordenado para proyectos a largo plazo.</p>
+                <a class="country-card-link" href="/contacto/">Consultar proyecto en Chile →</a>
+              </li>
+
+              <li class="country-card" data-country-index="4" data-country-name="Argentina" data-country-cities="Buenos Aires · Córdoba · Mendoza" data-country-summary="Estrecha conexión histórica con España, barrios de aire europeo, vida cultural incesante y gran diversidad regional.">
+                <div class="country-card-top">
+                  <span class="country-index">05 · ESPAÑA → ARGENTINA</span>
+                  <span class="country-coords">34.60° S, 58.38° O</span>
+                </div>
+                <h3>Argentina</h3>
+                <p class="country-cities">Buenos Aires · Córdoba · Mendoza</p>
+                <p>Estrecha conexión histórica con España, barrios de aire europeo, vida cultural incesante y gran diversidad regional.</p>
+                <a class="country-card-link" href="/contacto/">Consultar proyecto en Argentina →</a>
+              </li>
+
+              <li class="country-card" data-country-index="5" data-country-name="República Dominicana" data-country-cities="Santo Domingo · Punta Cana · Samaná" data-country-summary="Sol caribeño todo el año, excelente conexión aérea con Madrid y fuerte interés residencial, turístico y comercial.">
+                <div class="country-card-top">
+                  <span class="country-index">06 · ESPAÑA → REP. DOMINICANA</span>
+                  <span class="country-coords">18.49° N, 69.93° O</span>
+                </div>
+                <h3>República Dominicana</h3>
+                <p class="country-cities">Santo Domingo · Punta Cana · Samaná</p>
+                <p>Sol caribeño todo el año, excelente conexión aérea con Madrid y fuerte interés residencial, turístico y comercial.</p>
+                <a class="country-card-link" href="/contacto/">Consultar proyecto en República Dominicana →</a>
+              </li>
+
+              <li class="country-card" data-country-index="6" data-country-name="Costa Rica" data-country-cities="San José · Valle Central · Guanacaste" data-country-summary="Naturaleza exuberante entre el Caribe y el Pacífico, ritmo sereno y atractivo creciente para familias y profesionales remotos.">
+                <div class="country-card-top">
+                  <span class="country-index">07 · ESPAÑA → COSTA RICA</span>
+                  <span class="country-coords">9.93° N, 84.09° O</span>
+                </div>
+                <h3>Costa Rica</h3>
+                <p class="country-cities">San José · Valle Central · Guanacaste</p>
+                <p>Naturaleza exuberante entre el Caribe y el Pacífico, ritmo sereno y atractivo creciente para familias y profesionales remotos.</p>
+                <a class="country-card-link" href="/contacto/">Consultar proyecto en Costa Rica →</a>
+              </li>
+
+              <li class="country-card" data-country-index="7" data-country-name="Panamá" data-country-cities="Ciudad de Panamá · Boquete · Costa del Este" data-country-summary="Encrucijada logística y financiera del continente, economía dolarizada y conectividad aérea con toda América.">
+                <div class="country-card-top">
+                  <span class="country-index">08 · ESPAÑA → PANAMÁ</span>
+                  <span class="country-coords">8.98° N, 79.52° O</span>
+                </div>
+                <h3>Panamá</h3>
+                <p class="country-cities">Ciudad de Panamá · Boquete · Costa del Este</p>
+                <p>Encrucijada logística y financiera del continente, economía dolarizada y conectividad aérea con toda América.</p>
+                <a class="country-card-link" href="/contacto/">Consultar proyecto en Panamá →</a>
+              </li>
+
+              <li class="country-card" data-country-index="8" data-country-name="Ecuador" data-country-cities="Quito · Cuenca · Guayaquil" data-country-summary="Ciudades patrimoniales andinas, costa del Pacífico, moneda dolarizada y un coste de vida equilibrado para instalarse.">
+                <div class="country-card-top">
+                  <span class="country-index">09 · ESPAÑA → ECUADOR</span>
+                  <span class="country-coords">0.18° S, 78.47° O</span>
+                </div>
+                <h3>Ecuador</h3>
+                <p class="country-cities">Quito · Cuenca · Guayaquil</p>
+                <p>Ciudades patrimoniales andinas, costa del Pacífico, moneda dolarizada y un coste de vida equilibrado para instalarse.</p>
+                <a class="country-card-link" href="/contacto/">Consultar proyecto en Ecuador →</a>
+              </li>
+
+              <li class="country-card" data-country-index="9" data-country-name="Uruguay" data-country-cities="Montevideo · Punta del Este · Colonia" data-country-summary="Tranquilidad junto al Río de la Plata, estabilidad jurídica y cercanía cultural muy valorada por familias españolas.">
+                <div class="country-card-top">
+                  <span class="country-index">10 · ESPAÑA → URUGUAY</span>
+                  <span class="country-coords">34.90° S, 56.16° O</span>
+                </div>
+                <h3>Uruguay</h3>
+                <p class="country-cities">Montevideo · Punta del Este · Colonia</p>
+                <p>Tranquilidad junto al Río de la Plata, estabilidad jurídica y cercanía cultural muy valorada por familias españolas.</p>
+                <a class="country-card-link" href="/contacto/">Consultar proyecto en Uruguay →</a>
+              </li>
+            </ol>
+
+            <p class="route-note">
+              <strong>[FALTA: confirmar con Aquí América el listado exacto de países y ciudades donde presta servicio actualmente]</strong>
+            </p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- NÚMEROS QUE CUENTAN (datos 100% estructurales del servicio, sin cifras inventadas) -->
+    <section class="metrics-strip" aria-label="Resumen de la ruta y servicios">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <span class="metric-value" data-count-to="10">10</span>
+            <span class="metric-label">Países en la ruta atlántica para explorar tu destino</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value" data-count-to="6">6</span>
+            <span class="metric-label">Paradas claras desde tu idea en España hasta la llegada</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value" data-count-to="3">3</span>
+            <span class="metric-label">Áreas especializadas: inmuebles, negocios y viajes</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value" data-count-to="1">1</span>
+            <span class="metric-label">Único contacto en España con gestión y financiación</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TU MUDANZA EN 6 PARADAS (Editorial crema, serifa, números romanos, 6 objetos 3D) -->
+    <section class="stops-section" aria-labelledby="titulo-seis-paradas">
+      <div class="container">
+        <div class="stops-header">
+          <span class="eyebrow">Itinerario editorial</span>
+          <h2 id="titulo-seis-paradas">Tu mudanza en 6 paradas</h2>
+          <p class="lead">
+            Mudarse al otro lado del Atlántico no se improvisa. Estructuramos el salto desde España en seis etapas claras para que avances con serenidad y criterio.
+          </p>
+        </div>
+
+        <div class="stops-editorial-layout">
+          <ol class="stops-timeline">
+            <!-- Parada I: Elegir país (Maleta) -->
+            <li class="stop-chapter is-active" data-stop-index="0" data-stop-roman="I" data-stop-title="Elegir país" data-stop-object="Objeto 3D · Maleta de partida">
+              <div class="stop-chapter-head">
+                <span class="stop-roman" aria-hidden="true">I</span>
+                <span class="stop-tag">Parada 1 · Destino</span>
+              </div>
+              <div class="stop-inline-art" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="68" height="68" focusable="false">
+                  <rect x="20" y="38" width="80" height="58" rx="12" fill="#B24924" stroke="#5A2413" stroke-width="3"/>
+                  <path d="M44 38 V26 C44 21 76 21 76 26 V38" fill="none" stroke="#5A2413" stroke-width="6" stroke-linecap="round"/>
+                  <rect x="36" y="38" width="10" height="58" fill="#5A2413"/>
+                  <rect x="74" y="38" width="10" height="58" fill="#5A2413"/>
+                  <rect x="34" y="56" width="14" height="8" rx="2" fill="#E4B254"/>
+                  <rect x="72" y="56" width="14" height="8" rx="2" fill="#E4B254"/>
+                  <circle cx="60" cy="70" r="9" fill="#42D8C7"/>
+                </svg>
+              </div>
+              <h3>Elegir país</h3>
+              <p>Escuchamos tu momento vital, tus objetivos personales o familiares y tu horizonte desde España para acotar qué país y qué ciudades encajan de verdad contigo.</p>
+              <a class="stop-chapter-link" href="#ruta-paises">Revisar los 10 destinos ↑</a>
+            </li>
+
+            <!-- Parada II: Vivienda (Casa) -->
+            <li class="stop-chapter" data-stop-index="1" data-stop-roman="II" data-stop-title="Vivienda" data-stop-object="Objeto 3D · Casa en destino">
+              <div class="stop-chapter-head">
+                <span class="stop-roman" aria-hidden="true">II</span>
+                <span class="stop-tag">Parada 2 · Inmuebles</span>
+              </div>
+              <div class="stop-inline-art" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="68" height="68" focusable="false">
+                  <polygon points="16,56 60,22 104,56" fill="#B24924"/>
+                  <rect x="26" y="56" width="68" height="44" rx="4" fill="#FFFDF8" stroke="#0E534F" stroke-width="3"/>
+                  <rect x="51" y="70" width="18" height="30" rx="9" fill="#0E534F"/>
+                  <rect x="33" y="66" width="13" height="13" rx="2" fill="#E4B254"/>
+                  <rect x="74" y="66" width="13" height="13" rx="2" fill="#E4B254"/>
+                </svg>
+              </div>
+              <h3>Vivienda</h3>
+              <p>Filtramos propiedades reales para compra, alquiler o traspaso según presupuesto, barrio y uso, evitando desplazamientos en vano y decisiones a ciegas.</p>
+              <a class="stop-chapter-link" href="/inmuebles/">Explorar el servicio de inmuebles →</a>
+            </li>
+
+            <!-- Parada III: Negocio e inversión (Maletín) -->
+            <li class="stop-chapter" data-stop-index="2" data-stop-roman="III" data-stop-title="Negocio e inversión" data-stop-object="Objeto 3D · Maletín ejecutivo">
+              <div class="stop-chapter-head">
+                <span class="stop-roman" aria-hidden="true">III</span>
+                <span class="stop-tag">Parada 3 · Actividad</span>
+              </div>
+              <div class="stop-inline-art" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="68" height="68" focusable="false">
+                  <rect x="18" y="42" width="84" height="54" rx="10" fill="#0E534F"/>
+                  <path d="M46 42 V30 C46 25 74 25 74 30 V42" fill="none" stroke="#E4B254" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="18" y1="62" x2="102" y2="62" stroke="#E4B254" stroke-width="3"/>
+                  <rect x="36" y="56" width="10" height="13" rx="2" fill="#E4B254"/>
+                  <rect x="74" y="56" width="10" height="13" rx="2" fill="#E4B254"/>
+                </svg>
+              </div>
+              <h3>Negocio e inversión</h3>
+              <p>Si quieres emprender, adquirir un traspaso o valorar una inversión, analizamos contigo el encaje local y conectamos la actividad con el espacio físico adecuado.</p>
+              <a class="stop-chapter-link" href="/negocios/">Ver asesoría de negocios e inversión →</a>
+            </li>
+
+            <!-- Parada IV: Trámites (Llave) -->
+            <li class="stop-chapter" data-stop-index="3" data-stop-roman="IV" data-stop-title="Trámites" data-stop-object="Objeto 3D · Llave de gestión y financiación">
+              <div class="stop-chapter-head">
+                <span class="stop-roman" aria-hidden="true">IV</span>
+                <span class="stop-tag">Parada 4 · Gestión</span>
+              </div>
+              <div class="stop-inline-art" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="68" height="68" focusable="false">
+                  <circle cx="38" cy="60" r="20" fill="none" stroke="#D4953A" stroke-width="8"/>
+                  <circle cx="38" cy="60" r="8" fill="none" stroke="#0E534F" stroke-width="3"/>
+                  <line x1="56" y1="60" x2="102" y2="60" stroke="#D4953A" stroke-width="8" stroke-linecap="round"/>
+                  <line x1="82" y1="60" x2="82" y2="78" stroke="#D4953A" stroke-width="7" stroke-linecap="round"/>
+                  <line x1="96" y1="60" x2="96" y2="74" stroke="#D4953A" stroke-width="7" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Trámites, gestión y financiación</h3>
+              <p>Ordenamos la documentación entre España y destino y estudiamos las vías de financiación disponibles para desbloquear cada paso administrativo con un solo interlocutor.</p>
+              <a class="stop-chapter-link" href="/servicios/">Conocer gestión y financiación →</a>
+            </li>
+
+            <!-- Parada V: Viaje (Avión) -->
+            <li class="stop-chapter" data-stop-index="4" data-stop-roman="V" data-stop-title="Viaje" data-stop-object="Objeto 3D · Avión en ruta">
+              <div class="stop-chapter-head">
+                <span class="stop-roman" aria-hidden="true">V</span>
+                <span class="stop-tag">Parada 5 · Terreno</span>
+              </div>
+              <div class="stop-inline-art" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="68" height="68" focusable="false">
+                  <path d="M18 92 Q58 64 102 36" fill="none" stroke="#42D8C7" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+                  <g transform="translate(62 56) rotate(-28)">
+                    <path d="M-26 4 L28 -4 L6 4 L16 18 L-2 10 L-16 18 L-10 6 Z" fill="#0E534F"/>
+                    <path d="M-24 2 L16 -3" stroke="#E4B254" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+              <h3>Viaje a medida</h3>
+              <p>Antes de firmar nada conviene pisar la calle. Preparamos un viaje enfocado en visitar barrios, propiedades y contactos clave para confirmar tu decisión en persona.</p>
+              <a class="stop-chapter-link" href="/viajes/">Planificar tu viaje a medida →</a>
+            </li>
+
+            <!-- Parada VI: Llegada (Sol) -->
+            <li class="stop-chapter" data-stop-index="5" data-stop-roman="VI" data-stop-title="Llegada" data-stop-object="Objeto 3D · Sol de nueva etapa">
+              <div class="stop-chapter-head">
+                <span class="stop-roman" aria-hidden="true">VI</span>
+                <span class="stop-tag">Parada 6 · Comienzo</span>
+              </div>
+              <div class="stop-inline-art" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="68" height="68" focusable="false">
+                  <circle cx="60" cy="60" r="22" fill="#E4B254"/>
+                  <g stroke="#B24924" stroke-width="4" stroke-linecap="round">
+                    <line x1="60" y1="16" x2="60" y2="28"/><line x1="60" y1="92" x2="60" y2="104"/>
+                    <line x1="16" y1="60" x2="28" y2="60"/><line x1="92" y1="60" x2="104" y2="60"/>
+                    <line x1="29" y1="29" x2="37" y2="37"/><line x1="83" y1="83" x2="91" y2="91"/>
+                    <line x1="91" y1="29" x2="83" y2="37"/><line x1="37" y1="83" x2="29" y2="91"/>
+                  </g>
+                  <ellipse cx="60" cy="84" rx="38" ry="8" fill="none" stroke="#0E534F" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <h3>Llegada y acompañamiento</h3>
+              <p>Cerramos la operación de vivienda o puesta en marcha de tu negocio y te acompañamos al aterrizar para que tu nueva vida en Latinoamérica arranque sobre suelo firme.</p>
+              <a class="stop-chapter-link" href="/contacto/">Hablar con Aquí América →</a>
+            </li>
+          </ol>
+
+          <!-- Sticky 3D Sculptural Showcase (Desktop) -->
+          <div class="stops-3d-pane">
+            <div class="stops-3d-card">
+              <div id="stops-3d-frame" class="stops-3d-frame" aria-hidden="true">
+                <div id="stops-3d-fallback" class="stops-3d-fallback">
+                  <svg viewBox="0 0 120 120" width="180" height="180" focusable="false">
+                    <rect x="20" y="38" width="80" height="58" rx="12" fill="#B24924" stroke="#E4B254" stroke-width="2.5"/>
+                    <path d="M44 38 V26 C44 21 76 21 76 26 V38" fill="none" stroke="#E4B254" stroke-width="5" stroke-linecap="round"/>
+                    <rect x="36" y="38" width="10" height="58" fill="#5A2413"/>
+                    <rect x="74" y="38" width="10" height="58" fill="#5A2413"/>
+                    <circle cx="60" cy="70" r="9" fill="#42D8C7"/>
+                  </svg>
+                </div>
+                <div id="stops-3d-canvas-host" class="stops-3d-canvas-host" aria-hidden="true"></div>
+              </div>
+
+              <div class="stops-3d-caption">
+                <div>
+                  <span id="stops-3d-roman" class="stops-3d-roman">I</span>
+                  <p id="stops-3d-title" class="stops-3d-title">Elegir país</p>
+                  <p id="stops-3d-sub" class="stops-3d-sub">Objeto 3D · Maleta de partida</p>
+                </div>
+
+                <div class="stops-3d-dots" role="group" aria-label="Saltar a parada">
+                  <button type="button" class="stops-3d-dot is-active" data-stop-dot="0" aria-pressed="true" aria-label="Parada I: Elegir país">I</button>
+                  <button type="button" class="stops-3d-dot" data-stop-dot="1" aria-pressed="false" aria-label="Parada II: Vivienda">II</button>
+                  <button type="button" class="stops-3d-dot" data-stop-dot="2" aria-pressed="false" aria-label="Parada III: Negocio e inversión">III</button>
+                  <button type="button" class="stops-3d-dot" data-stop-dot="3" aria-pressed="false" aria-label="Parada IV: Trámites">IV</button>
+                  <button type="button" class="stops-3d-dot" data-stop-dot="4" aria-pressed="false" aria-label="Parada V: Viaje">V</button>
+                  <button type="button" class="stops-3d-dot" data-stop-dot="5" aria-pressed="false" aria-label="Parada VI: Llegada">VI</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="proposal-note">[FALTA: confirmar con Aquí América que este proceso describe cómo trabajan realmente]</p>
+      </div>
+    </section>
+
+    <!-- TRES LÍNEAS DE TRABAJO + SELLOS DE PASAPORTE -->
     <section class="section section-alt" aria-labelledby="titulo-servicios">
       <div class="container">
         <div class="section-header">
+          <span class="eyebrow">Servicios principales</span>
           <h2 id="titulo-servicios">Tres líneas de trabajo para tu nueva etapa</h2>
           <p>Puedes contratar un apoyo concreto o combinar vivienda, actividad profesional y viaje previo en un mismo plan.</p>
         </div>
 
         <div class="grid grid-3">
-          <article class="card">
+          <article class="card" data-reveal>
+            <div class="card-stamp-corner">
+              <span class="stop-tag">Área 01</span>
+              <span class="passport-stamp passport-stamp--earth" data-passport-stamp aria-hidden="true">
+                <span class="passport-stamp-inner">
+                  INMUEBLES
+                  <span class="passport-stamp-code">RESIDENCIA · LATAM</span>
+                </span>
+              </span>
+            </div>
             <div class="card-media">
               <img src="/assets/img/ilustracion-inmuebles.svg" alt="Ilustración de viviendas y edificios para operaciones inmobiliarias en Latinoamérica" width="400" height="240" loading="lazy">
             </div>
@@ -187,7 +575,16 @@
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" data-reveal>
+            <div class="card-stamp-corner">
+              <span class="stop-tag">Área 02</span>
+              <span class="passport-stamp passport-stamp--turquoise" data-passport-stamp aria-hidden="true">
+                <span class="passport-stamp-inner">
+                  NEGOCIOS
+                  <span class="passport-stamp-code">INVERSIÓN · LATAM</span>
+                </span>
+              </span>
+            </div>
             <div class="card-media">
               <img src="/assets/img/ilustracion-negocios.svg" alt="Ilustración de gráfico ascendente para proyectos empresariales e inversión en Latinoamérica" width="400" height="240" loading="lazy">
             </div>
@@ -198,7 +595,16 @@
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" data-reveal>
+            <div class="card-stamp-corner">
+              <span class="stop-tag">Área 03</span>
+              <span class="passport-stamp passport-stamp--gold" data-passport-stamp aria-hidden="true">
+                <span class="passport-stamp-inner">
+                  VIAJES
+                  <span class="passport-stamp-code">RUTA · A MEDIDA</span>
+                </span>
+              </span>
+            </div>
             <div class="card-media">
               <img src="/assets/img/ilustracion-viajes.svg" alt="Ilustración de ruta aérea entre España y Latinoamérica para viajes a medida" width="400" height="240" loading="lazy">
             </div>
@@ -212,42 +618,11 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="titulo-como-funciona">
+    <!-- CONFIANZA Y DATOS REALES PENDIENTES (HONESTIDAD 100%) -->
+    <section class="section" aria-labelledby="titulo-confianza">
       <div class="container">
         <div class="section-header">
-          <h2 id="titulo-como-funciona">Cómo trabajamos contigo, paso a paso</h2>
-          <p>Un proceso ordenado para tomar decisiones con información clara desde España antes de cruzar el Atlántico.</p>
-        </div>
-
-        <ol class="steps-list steps-4">
-          <li class="step-card">
-            <span class="step-number" aria-hidden="true">1</span>
-            <h3>Primera conversación</h3>
-            <p>Nos cuentas si buscas vivienda, quieres emprender o prefieres hacer un viaje previo de toma de contacto.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-number" aria-hidden="true">2</span>
-            <h3>Definición del plan</h3>
-            <p>Acotamos prioridades, opciones reales de inmuebles, negocio o itinerario y necesidades de gestión y financiación.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-number" aria-hidden="true">3</span>
-            <h3>Selección y visitas</h3>
-            <p>Filtramos alternativas acordes a lo que buscas para que aproveches cada visita o reunión sobre el terreno.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-number" aria-hidden="true">4</span>
-            <h3>Cierre y acompañamiento</h3>
-            <p>Te acompañamos en los trámites de compra, alquiler, traspaso o puesta en marcha de tu proyecto.</p>
-          </li>
-        </ol>
-        <p class="proposal-note">[FALTA: confirmar con Aquí América que este proceso describe cómo trabajan realmente]</p>
-      </div>
-    </section>
-
-    <section class="section section-alt" aria-labelledby="titulo-confianza">
-      <div class="container">
-        <div class="section-header">
+          <span class="eyebrow">Transparencia real</span>
           <h2 id="titulo-confianza">Equipo, presencia y experiencia real</h2>
           <p>Para que esta web transmita confianza real sin promesas vacías, reservamos este bloque a los datos verificados de la empresa.</p>
         </div>
@@ -276,9 +651,11 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="titulo-faq">
+    <!-- PREGUNTAS FRECUENTES (coincide al 100% con JSON-LD FAQPage) -->
+    <section class="section section-alt" aria-labelledby="titulo-faq">
       <div class="container">
         <div class="section-header">
+          <span class="eyebrow">Dudas habituales</span>
           <h2 id="titulo-faq">Preguntas frecuentes</h2>
           <p>Respuestas directas a las dudas más habituales antes de iniciar un proyecto entre España y Latinoamérica.</p>
         </div>
@@ -322,15 +699,16 @@
       </div>
     </section>
 
+    <!-- CTA FINAL CON BOTONES MAGNÉTICOS -->
     <section class="section" aria-labelledby="titulo-cta">
       <div class="container">
         <div class="cta-band">
           <h2 id="titulo-cta">¿Estás valorando mudarte o emprender en Latinoamérica?</h2>
           <p>Escríbenos o llámanos y revisamos contigo qué servicio encaja mejor con tu situación actual.</p>
           <div class="btn-group">
-            <a class="btn btn-secondary" href="/contacto/">Ir a contacto</a>
-            <a class="btn btn-whatsapp" href="https://wa.me/34622674014" target="_blank" rel="noopener noreferrer">WhatsApp: +34 622 67 40 14</a>
-            <a class="btn btn-accent" href="tel:+34622674014">Llamar al +34 622 67 40 14</a>
+            <a class="btn btn-gold" href="/contacto/" data-magnetic>Ir a contacto</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/34622674014" target="_blank" rel="noopener noreferrer" data-magnetic>WhatsApp: +34 622 67 40 14</a>
+            <a class="btn btn-ghost-dark" href="tel:+34622674014" data-magnetic>Llamar al +34 622 67 40 14</a>
           </div>
         </div>
       </div>

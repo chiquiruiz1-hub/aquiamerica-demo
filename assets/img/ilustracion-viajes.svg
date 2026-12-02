@@ -1,13 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240" role="img" aria-labelledby="title-via">
   <title id="title-via">Ilustración de viaje a medida entre España y Latinoamérica</title>
-  <rect width="400" height="240" rx="16" fill="#F2EDE4"/>
-  <circle cx="96" cy="150" r="14" fill="#9A3D1F"/>
-  <circle cx="96" cy="150" r="5" fill="#FAF8F4"/>
-  <circle cx="304" cy="108" r="14" fill="#164A41"/>
-  <circle cx="304" cy="108" r="5" fill="#FAF8F4"/>
-  <path d="M110 144 C160 66, 240 58, 290 102" fill="none" stroke="#164A41" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
-  <g transform="translate(198, 72) rotate(-10)">
-    <path d="M-18 4 L18 -4 L4 4 L10 12 L-2 8 L-10 14 L-8 6 Z" fill="#9A3D1F"/>
+  <defs>
+    <linearGradient id="via-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B2226"/>
+      <stop offset="100%" stop-color="#123A3E"/>
+    </linearGradient>
+    <linearGradient id="via-arc" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ECC26E"/>
+      <stop offset="100%" stop-color="#3ED1C0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="240" rx="14" fill="url(#via-bg)"/>
+  <path d="M40 192 Q120 176 200 192 T360 192" fill="none" stroke="#3ED1C0" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="88" cy="152" r="14" fill="#ECC26E" fill-opacity="0.22"/>
+  <circle cx="88" cy="152" r="6" fill="#ECC26E"/>
+  <circle cx="312" cy="104" r="14" fill="#3ED1C0" fill-opacity="0.24"/>
+  <circle cx="312" cy="104" r="6" fill="#3ED1C0"/>
+  <path d="M96 146 C152 64, 240 52, 304 98" fill="none" stroke="url(#via-arc)" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+  <g transform="translate(202, 70) rotate(-10)">
+    <path d="M-18 4 L18 -4 L4 4 L10 12 L-2 8 L-10 14 L-8 6 Z" fill="#FAF5EC"/>
   </g>
-  <path d="M56 190 Q128 176 200 190 T344 190" fill="none" stroke="#C9BFA9" stroke-width="2.5" stroke-linecap="round"/>
 </svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="title-globo">
+  <title id="title-globo">Globo cartográfico nocturno con arco de luz desde España hacia Latinoamérica</title>
+  <defs>
+    <radialGradient id="g-atmo" cx="50%" cy="50%" r="50%">
+      <stop offset="56%" stop-color="#1A7A72" stop-opacity="0.28"/>
+      <stop offset="82%" stop-color="#0C2A2D" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#071518" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-sphere" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#17383C"/>
+      <stop offset="55%" stop-color="#0B2024"/>
+      <stop offset="100%" stop-color="#050F12"/>
+    </radialGradient>
+    <linearGradient id="g-arc" x1="82%" y1="24%" x2="26%" y2="76%">
+      <stop offset="0%" stop-color="#F6D17B"/>
+      <stop offset="55%" stop-color="#E5A948"/>
+      <stop offset="100%" stop-color="#3ED1C0"/>
+    </linearGradient>
+    <filter id="g-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="g-clip">
+      <circle cx="320" cy="320" r="244"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="320" cy="320" r="306" fill="url(#g-atmo)"/>
+  <circle cx="320" cy="320" r="244" fill="url(#g-sphere)" stroke="#2A6562" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <g clip-path="url(#g-clip)" fill="none" stroke="#3CD3C3" stroke-opacity="0.12" stroke-width="1">
+    <ellipse cx="320" cy="320" rx="244" ry="62"/>
+    <ellipse cx="320" cy="320" rx="244" ry="132"/>
+    <ellipse cx="320" cy="320" rx="244" ry="198"/>
+    <ellipse cx="320" cy="320" rx="74" ry="244"/>
+    <ellipse cx="320" cy="320" rx="154" ry="244"/>
+    <ellipse cx="320" cy="320" rx="212" ry="244"/>
+    <line x1="76" y1="320" x2="564" y2="320"/>
+    <line x1="320" y1="76" x2="320" y2="564"/>
+  </g>
+
+  <!-- Stylized dotted landmasses: Iberia/Europe (top-right), Africa (mid-right), Americas (left/center) -->
+  <g clip-path="url(#g-clip)" fill="#DFBE7C" fill-opacity="0.72">
+    <!-- Spain & Western Europe -->
+    <circle cx="484" cy="186" r="2.6"/><circle cx="496" cy="182" r="2.8"/><circle cx="508" cy="188" r="2.6"/>
+    <circle cx="478" cy="198" r="2.8"/><circle cx="492" cy="196" r="3.2"/><circle cx="504" cy="200" r="2.6"/>
+    <circle cx="486" cy="210" r="2.6"/><circle cx="500" cy="212" r="2.4"/><circle cx="518" cy="176" r="2.4"/>
+    <circle cx="528" cy="184" r="2.2"/><circle cx="514" cy="166" r="2.2"/><circle cx="534" cy="168" r="2"/>
+    <!-- North-West Africa -->
+    <circle cx="474" cy="236" r="2.2"/><circle cx="488" cy="232" r="2.4"/><circle cx="504" cy="236" r="2.4"/>
+    <circle cx="468" cy="250" r="2.2"/><circle cx="482" cy="248" r="2.4"/><circle cx="498" cy="252" r="2.4"/>
+    <circle cx="476" cy="264" r="2.2"/><circle cx="492" cy="266" r="2.2"/><circle cx="510" cy="268" r="2.2"/>
+    <circle cx="488" cy="282" r="2"/><circle cx="504" cy="284" r="2"/><circle cx="518" cy="296" r="2"/>
+    <!-- North America / Mexico -->
+    <circle cx="152" cy="188" r="2.2"/><circle cx="168" cy="192" r="2.4"/><circle cx="184" cy="196" r="2.4"/>
+    <circle cx="144" cy="204" r="2.4"/><circle cx="160" cy="208" r="2.6"/><circle cx="176" cy="210" r="2.6"/><circle cx="192" cy="214" r="2.4"/>
+    <circle cx="150" cy="222" r="2.6"/><circle cx="166" cy="226" r="2.8"/><circle cx="182" cy="228" r="2.6"/>
+    <circle cx="162" cy="242" r="2.8"/><circle cx="178" cy="246" r="3"/><circle cx="194" cy="250" r="2.6"/>
+    <circle cx="176" cy="262" r="2.8"/><circle cx="192" cy="266" r="2.8"/><circle cx="206" cy="274" r="2.6"/>
+    <!-- Central America & Caribbean -->
+    <circle cx="216" cy="286" r="2.6"/><circle cx="228" cy="294" r="2.6"/><circle cx="240" cy="302" r="2.6"/>
+    <circle cx="256" cy="262" r="2.4"/><circle cx="272" cy="268" r="2.8"/><circle cx="286" cy="272" r="2.4"/>
+    <!-- South America -->
+    <circle cx="258" cy="316" r="2.8"/><circle cx="274" cy="314" r="2.8"/><circle cx="290" cy="318" r="2.8"/><circle cx="306" cy="324" r="2.6"/>
+    <circle cx="248" cy="332" r="2.8"/><circle cx="264" cy="330" r="3"/><circle cx="280" cy="332" r="3"/><circle cx="298" cy="336" r="2.8"/><circle cx="316" cy="340" r="2.8"/><circle cx="332" cy="348" r="2.6"/>
+    <circle cx="244" cy="348" r="2.8"/><circle cx="260" cy="348" r="3"/><circle cx="278" cy="350" r="3"/><circle cx="296" cy="352" r="3"/><circle cx="314" cy="356" r="2.8"/><circle cx="332" cy="364" r="2.8"/><circle cx="348" cy="374" r="2.6"/>
+    <circle cx="252" cy="366" r="2.8"/><circle cx="268" cy="366" r="3"/><circle cx="286" cy="368" r="3"/><circle cx="304" cy="372" r="3"/><circle cx="322" cy="378" r="2.8"/><circle cx="338" cy="388" r="2.6"/>
+    <circle cx="260" cy="384" r="2.8"/><circle cx="276" cy="386" r="3"/><circle cx="294" cy="390" r="3"/><circle cx="312" cy="396" r="2.8"/><circle cx="328" cy="404" r="2.6"/>
+    <circle cx="268" cy="404" r="2.8"/><circle cx="284" cy="406" r="2.8"/><circle cx="300" cy="412" r="2.8"/><circle cx="316" cy="420" r="2.6"/>
+    <circle cx="274" cy="422" r="2.8"/><circle cx="290" cy="426" r="2.8"/><circle cx="306" cy="434" r="2.6"/>
+    <circle cx="276" cy="442" r="2.8"/><circle cx="292" cy="446" r="2.8"/><circle cx="304" cy="454" r="2.6"/>
+    <circle cx="278" cy="462" r="2.6"/><circle cx="292" cy="466" r="2.6"/>
+    <circle cx="280" cy="482" r="2.4"/><circle cx="290" cy="486" r="2.4"/>
+    <circle cx="282" cy="500" r="2.2"/><circle cx="288" cy="514" r="2"/>
+  </g>
+
+  <!-- Subtle secondary routes from Spain to LATAM -->
+  <g fill="none" stroke="#E5B45C" stroke-opacity="0.28" stroke-width="1.25" stroke-dasharray="3 5">
+    <path d="M492 196 Q340 130 178 246"/>
+    <path d="M492 196 Q385 190 272 268"/>
+    <path d="M492 196 Q360 220 258 316"/>
+    <path d="M492 196 Q375 268 252 366"/>
+    <path d="M492 196 Q415 315 276 442"/>
+    <path d="M492 196 Q425 322 306 434"/>
+  </g>
+
+  <!-- Primary luminous arc from Spain to Latin America -->
+  <path d="M492 196 Q356 156 264 330" fill="none" stroke="url(#g-arc)" stroke-width="3.2" stroke-linecap="round" filter="url(#g-glow)"/>
+
+  <!-- Origin beacon: Spain -->
+  <g>
+    <circle cx="492" cy="196" r="11" fill="#EBBF6A" fill-opacity="0.24"/>
+    <circle cx="492" cy="196" r="5" fill="#F8DA90"/>
+  </g>
+
+  <!-- Destination beacons across Latin America -->
+  <g fill="#42D8C7">
+    <circle cx="178" cy="246" r="3.6"/>
+    <circle cx="272" cy="268" r="3.4"/>
+    <circle cx="228" cy="294" r="3.4"/>
+    <circle cx="240" cy="302" r="3.4"/>
+    <circle cx="264" cy="330" r="5.5" fill="#4AD8C7" filter="url(#g-glow)"/>
+    <circle cx="248" cy="332" r="3.4"/>
+    <circle cx="252" cy="366" r="3.6"/>
+    <circle cx="276" cy="442" r="3.6"/>
+    <circle cx="294" cy="446" r="3.6"/>
+    <circle cx="306" cy="434" r="3.4"/>
+  </g>
+
+  <!-- Subtle outer compass ring -->
+  <circle cx="320" cy="320" r="264" fill="none" stroke="#E5B45C" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 10"/>
+</svg>
